@@ -199,7 +199,6 @@ export class FocusChainManager {
 		if (this.taskState.didRespondToPlanAskBySwitchingMode) {
 			return `${FocusChainPrompts.initial}`
 		}
-
 		// When in plan mode, lists are optional. TODO - May want to improve this soft prompt approach in a future version
 		if (this.stateManager.getGlobalSettingsKey("mode") === "plan") {
 			return FocusChainPrompts.planModeReminder

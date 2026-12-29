@@ -49,8 +49,10 @@ export function detectCards(userTurns: string[], registry: CapabilityCard[]): De
 
 	if (hits.length > MAX_CARDS) {
 		const selected = sorted.slice(0, MAX_CARDS)
-		Logger.log(
-			`[CARDS] Detected ${hits.length}, selected ${selected.length}: ${selected.map((d) => `${d.card.id}(${d.score})`).join(", ")}`,
+		Logger.info(
+			`[CARDS] Detected ${hits.length}, selected ${selected.length}: ${selected
+				.map((d) => `${d.card.id}(${d.score})`)
+				.join(", ")}`,
 		)
 	}
 
