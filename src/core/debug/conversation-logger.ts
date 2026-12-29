@@ -203,9 +203,9 @@ export class ConversationLogger {
 			})
 
 			fs.writeFileSync(filepath, lines.join("\n"), "utf8")
-			Logger.log(`[CONVERSATION DEBUG] Saved to: ${filepath}`)
+			Logger.info(`[CONVERSATION DEBUG] Saved to: ${filepath}`)
 		} catch (error) {
-			Logger.log(`[CONVERSATION DEBUG] Failed to save: ${error}`)
+			Logger.error("[CONVERSATION DEBUG] Failed to save:", error)
 		}
 	}
 
