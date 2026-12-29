@@ -999,6 +999,7 @@ export class Controller {
 			backgroundEditEnabled: this.stateManager.getGlobalSettingsKey("backgroundEditEnabled"),
 			optOutOfRemoteConfig: this.stateManager.getGlobalSettingsKey("optOutOfRemoteConfig"),
 			doubleCheckCompletionEnabled,
+			enableActuarialRag: this.stateManager.getGlobalSettingsKey("enableActuarialRag"),
 			lazyTeammateModeEnabled,
 			showFeatureTips,
 			banners,
