@@ -12,7 +12,7 @@
 
 import * as fs from "node:fs"
 import * as path from "node:path"
-import { Logger } from "@/shared/services/Logger"
+import { Logger } from "@shared/services/Logger"
 import type { RagChildChunk, RagIndex, RagParentChunk, RagQuantizationParams, RagSearchResult, RagServiceConfig } from "./types"
 import { cosineSimilarity, cosineSimilarityQuantized, quantizeVector } from "./vectorMath"
 

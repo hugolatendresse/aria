@@ -7,8 +7,8 @@
  */
 
 import { formatRagContext, isRagEnabled, mightBenefitFromActuarialContext, RagService } from "@services/rag"
+import { Logger } from "@shared/services/Logger"
 import { StateManager } from "@/core/storage/StateManager"
-import { Logger } from "@/shared/services/Logger"
 import { SystemPromptSection } from "../templates/placeholders"
 import { TemplateEngine } from "../templates/TemplateEngine"
 import type { PromptVariant, SystemPromptContext } from "../types"
