@@ -119,10 +119,6 @@ export interface SystemPromptContext {
 	readonly clineWebToolsEnabled?: boolean
 	readonly isMultiRootEnabled?: boolean
 	readonly workspaceRoots?: Array<{ path: string; name: string; vcs?: string }>
-	/**
-	 * The user's current query/message for RAG context retrieval
-	 * Used by the actuarial RAG component to search for relevant documents
-	 */
 	readonly userQuery?: string
 	readonly isSubagentsEnabledAndCliInstalled?: boolean
 	readonly isCliSubagent?: boolean

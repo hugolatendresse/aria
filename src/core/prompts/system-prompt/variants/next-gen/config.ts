@@ -35,9 +35,8 @@ export const config = createVariant(ModelFamily.NEXT_GEN)
 	.components(
 		SystemPromptSection.AGENT_ROLE,
 		SystemPromptSection.TOOL_USE,
-		SystemPromptSection.TODO,
-		// SystemPromptSection.MCP,  // ← REMOVED FOR CHAINLADDER TESTING
 		SystemPromptSection.TASK_PROGRESS,
+		SystemPromptSection.MCP,
 		SystemPromptSection.EDITING_FILES,
 		SystemPromptSection.ACT_VS_PLAN,
 		SystemPromptSection.CAPABILITIES,
@@ -60,13 +59,13 @@ export const config = createVariant(ModelFamily.NEXT_GEN)
 		ClineDefaultTool.LIST_CODE_DEF,
 		ClineDefaultTool.BROWSER,
 		ClineDefaultTool.WEB_FETCH,
-		// ClineDefaultTool.MCP_USE,  // ← REMOVED FOR CHAINLADDER TESTING
-		// ClineDefaultTool.MCP_ACCESS,  // ← REMOVED FOR CHAINLADDER TESTING
 		ClineDefaultTool.WEB_SEARCH,
+		ClineDefaultTool.MCP_USE,
+		ClineDefaultTool.MCP_ACCESS,
 		ClineDefaultTool.ASK,
 		ClineDefaultTool.ATTEMPT,
 		ClineDefaultTool.PLAN_MODE,
-		// ClineDefaultTool.MCP_DOCS,  // ← REMOVED FOR CHAINLADDER TESTING
+		ClineDefaultTool.MCP_DOCS,
 		ClineDefaultTool.TODO,
 		ClineDefaultTool.GENERATE_EXPLANATION,
 		ClineDefaultTool.USE_SKILL,
@@ -80,7 +79,6 @@ export const config = createVariant(ModelFamily.NEXT_GEN)
 	.overrideComponent(SystemPromptSection.RULES, {
 		template: rules_template,
 	})
-	// MCP component and template removed for chainladder testing
 	.build()
 
 // Compile-time validation

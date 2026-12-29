@@ -8,7 +8,6 @@ import type { IFullyManagedTool } from "../ToolExecutorCoordinator"
 import type { ToolValidator } from "../ToolValidator"
 import type { TaskConfig } from "../types/TaskConfig"
 import type { StronglyTypedUIHelpers } from "../types/UIHelpers"
-import { getModelInfo } from "../utils/AiOutputTelemetry"
 
 export class SearchActuarialDocsToolHandler implements IFullyManagedTool {
 	readonly name = ClineDefaultTool.RAG_SEARCH
@@ -65,22 +64,16 @@ export class SearchActuarialDocsToolHandler implements IFullyManagedTool {
 			false,
 		)
 
-		// Capture telemetry
-		const { providerId } = getModelInfo(config)
-		telemetryService.captureToolUsage(
-			config.ulid,
-			block.name,
-			config.api.getModel().id,
-			providerId,
-			true, // auto-approved (no user approval needed for searches)
-			!isError,
-			{
-				isMultiRootEnabled: false,
-				usedWorkspaceHint: false,
-				resolvedToNonPrimary: false,
-				resolutionMethod: "primary_fallback" as const,
-			},
-		)
+		const apiConfig = config.services.stateManager.getApiConfiguration()
+		const currentMode = config.services.stateManager.getGlobalSettingsKey("mode")
+		const provider = (currentMode === "plan" ? apiConfig.planModeApiProvider : apiConfig.actModeApiProvider) as string
+
+		telemetryService.captureToolUsage(config.ulid, block.name, config.api.getModel().id, provider, true, !isError, {
+			isMultiRootEnabled: false,
+			usedWorkspaceHint: false,
+			resolvedToNonPrimary: false,
+			resolutionMethod: "primary_fallback" as const,
+		})
 
 		if (isError) {
 			return formatResponse.toolError(result)

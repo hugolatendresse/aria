@@ -1,6 +1,7 @@
 import { ensureCacheDirectoryExists, GlobalFileNames } from "@core/storage/disk"
 import type { ModelInfo } from "@shared/api"
 import { fileExistsAtPath } from "@utils/fs"
+import { GEMINI_FLASH_MAX_OUTPUT_TOKENS, isGeminiFlashModel } from "@utils/model-utils"
 import axios from "axios"
 import cloneDeep from "clone-deep"
 import fs from "fs/promises"
@@ -13,6 +14,7 @@ import {
 	CLAUDE_OPUS_1M_TIERS,
 	CLAUDE_SONNET_1M_TIERS,
 	openRouterClaudeOpus461mModelId,
+	openRouterClaudeOpus471mModelId,
 	openRouterClaudeSonnet41mModelId,
 	openRouterClaudeSonnet451mModelId,
 	openRouterClaudeSonnet461mModelId,
@@ -190,6 +192,7 @@ async function fetchAndCacheClineModels(): Promise<Record<string, ModelInfo>> {
 					modelInfo.cacheReadsPrice = 0.3
 					break
 				case "anthropic/claude-opus-4.6":
+				case "anthropic/claude-opus-4.7":
 					modelInfo.contextWindow = 200_000
 					modelInfo.supportsPromptCache = true
 					modelInfo.cacheWritesPrice = 6.25
@@ -240,6 +243,13 @@ async function fetchAndCacheClineModels(): Promise<Record<string, ModelInfo>> {
 					break
 			}
 
+			if (isGeminiFlashModel(rawModel.id)) {
+				modelInfo.maxTokens = Math.min(
+					modelInfo.maxTokens || GEMINI_FLASH_MAX_OUTPUT_TOKENS,
+					GEMINI_FLASH_MAX_OUTPUT_TOKENS,
+				)
+			}
+
 			models[rawModel.id] = modelInfo
 
 			// Add custom :1m model variant for Sonnet models
@@ -264,12 +274,17 @@ async function fetchAndCacheClineModels(): Promise<Record<string, ModelInfo>> {
 				}
 			}
 
-			// Add custom :1m model variant for Opus 4.6
-			if (rawModel.id === "anthropic/claude-opus-4.6") {
+			// Add custom :1m model variant for Opus 4.6 and 4.7
+			if (rawModel.id === "anthropic/claude-opus-4.6" || rawModel.id === "anthropic/claude-opus-4.7") {
 				const claudeOpus1mModelInfo = cloneDeep(modelInfo)
 				claudeOpus1mModelInfo.contextWindow = 1_000_000
 				claudeOpus1mModelInfo.tiers = CLAUDE_OPUS_1M_TIERS
-				models[openRouterClaudeOpus461mModelId] = claudeOpus1mModelInfo
+				if (rawModel.id === "anthropic/claude-opus-4.6") {
+					models[openRouterClaudeOpus461mModelId] = claudeOpus1mModelInfo
+				}
+				if (rawModel.id === "anthropic/claude-opus-4.7") {
+					models[openRouterClaudeOpus471mModelId] = claudeOpus1mModelInfo
+				}
 			}
 		}
 		if (Object.keys(models).length === 0) {
