@@ -46,6 +46,7 @@ export function createAriaActuarialExtension(): AgentExtension {
 	return createAriaActuarialPlugin({
 		rag,
 		getGeminiApiKey: () => StateManager.get().getApiConfiguration()?.geminiApiKey,
+		isEnabled: () => StateManager.get().getGlobalSettingsKey("enableActuarialRag") ?? true,
 	})
 }
 

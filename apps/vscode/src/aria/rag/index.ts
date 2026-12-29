@@ -7,5 +7,19 @@
  */
 export { RagService } from "./RagService"
 export { formatRagContext, mightBenefitFromActuarialContext } from "./ragFormatter"
-export type { RagChildChunk, RagIndex, RagParentChunk, RagSearchResult, RagServiceConfig } from "./types"
-export { cosineSimilarity, dotProduct, euclideanDistance, normalize } from "./vectorMath"
+export type {
+	RagChildChunk,
+	RagIndex,
+	RagParentChunk,
+	RagQuantizationParams,
+	RagSearchResult,
+	RagServiceConfig,
+} from "./types"
+export {
+	cosineSimilarity,
+	cosineSimilarityQuantized,
+	dotProduct,
+	euclideanDistance,
+	normalize,
+	quantizeVector,
+} from "./vectorMath"

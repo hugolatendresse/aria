@@ -266,6 +266,10 @@ export async function updateSettings(controller: Controller, request: UpdateSett
 			controller.stateManager.setGlobalState("showFeatureTips", request.showFeatureTips)
 		}
 
+		if (request.enableActuarialRag !== undefined) {
+			controller.stateManager.setGlobalState("enableActuarialRag", !!request.enableActuarialRag)
+		}
+
 		// Post updated state to webview
 		await controller.postStateToWebview()
 

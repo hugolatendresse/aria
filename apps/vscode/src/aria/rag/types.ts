@@ -33,18 +33,21 @@ export interface RagChildChunk {
 		page?: number
 		[key: string]: unknown
 	}
-	embedding: number[]
+	embedding: number[] | string
 }
 
-/**
- * The pre-built RAG index file format (version 2 with parent-child hierarchy)
- */
+export interface RagQuantizationParams {
+	min: number
+	scale: number
+}
+
 export interface RagIndex {
 	version: number
 	embedding_model: string
 	chunking_strategy: string
 	parent_chunks: RagParentChunk[]
 	child_chunks: RagChildChunk[]
+	quantization?: RagQuantizationParams
 }
 
 /**
