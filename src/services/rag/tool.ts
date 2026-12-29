@@ -2,8 +2,8 @@
  * RAG search tool for exposing actuarial document search to the AI
  */
 
+import { Logger } from "@shared/services/Logger"
 import { StateManager } from "@/core/storage/StateManager"
-import { Logger } from "@/shared/services/Logger"
 import { RagService } from "./RagService"
 import { formatRagContext } from "./ragFormatter"
 

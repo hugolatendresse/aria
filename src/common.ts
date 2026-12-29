@@ -1,4 +1,3 @@
-import * as path from "node:path"
 import { WebviewProvider } from "./core/webview"
 import "./utils/path" // necessary to have access to String.prototype.toPosix
 
@@ -61,18 +60,15 @@ export async function initialize(storageContext: StorageContext): Promise<Webvie
 		PostHogClientProvider.getInstance()
 	}
 
-	// ================= Initialize RAG service for actuarial document search ===============
 	try {
 		const ragService = RagService.getInstance()
-		await ragService.initialize(path.join(__dirname, ".."))
+		await ragService.initialize(HostProvider.get().extensionFsPath)
 		Logger.log(`[RAG] Initialized with ${ragService.getDocumentCount()} actuarial documents`)
 	} catch (error) {
-		// RAG is non-critical - log the error but continue
 		Logger.log(`[RAG] Failed to initialize: ${error instanceof Error ? error.message : String(error)}`)
 		Logger.log("[RAG] Actuarial context search will be unavailable")
 	}
 
-	// =============== Webview services ===============
 	const webview = HostProvider.get().createWebviewProvider()
 
 	const stateManager = StateManager.get()

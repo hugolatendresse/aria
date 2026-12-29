@@ -1,20 +1,4 @@
 {
-	"model": "opus",
-	"defaultMode": "bypassPermissions",
-	"permissions": {
-		"allow": [
-			"Bash",
-			"Read",
-			"Edit",
-			"Write",
-			"WebFetch",
-			"WebSearch",
-			"Grep",
-			"Glob",
-			"LS",
-			"MultiEdit"
-		]
-	},
 	"hooks": {
 		"SessionStart": [
 			{

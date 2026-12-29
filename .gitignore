@@ -63,11 +63,29 @@ rag/experiment/docstore
 rag/core/
 rag/docstore/
 rag/core/docstore
+
 /.github/act
 /pkg
 .secrets
 
-*.tsbuildinfo
-
 # Smoke test results (generated)
 evals/smoke-tests/results/
+
+.tui-test
+secrets.json
+tui-traces
+tests/**/cache
+
+# Backup created by scripts/marketplace-readme.mjs while publishing.
+# Should never be committed: only exists if a publish aborts mid-swap.
+.README.github.bak
+
+
+# SDK Session files / User data
+.cline/data
+.cline/tmp
+*.db
+*.db-shm
+*.db-wal
+.cline/**/managed.json
+.cline/**/bundle.json
