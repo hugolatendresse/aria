@@ -43,6 +43,7 @@ warnings.filterwarnings("ignore", message=".*Ignoring wrong pointing object.*")
 CHUNKING_STRATEGY = "recursive"
 SQLITE_TABLE_NAME_PREFIX = "actuarial_docs"
 SQLITE_TABLE_NAME = SQLITE_TABLE_NAME_PREFIX + "_" + CHUNKING_STRATEGY
+DEFAULT_INDEX_PATH = os.path.join("apps", "vscode", "dist", "actuarial-index.json")
 
 PDF_CONFIGS = [
     ("5_Friedland_stripped_EX_appendices.pdf", "Friedland Entire Text"),
@@ -355,19 +356,19 @@ def main():
         "--input",
         type=str,
         default=None,
-        help="Input path for quantization (default: dist/actuarial-index.json)"
+        help=f"Input path for quantization (default: {DEFAULT_INDEX_PATH})"
     )
     parser.add_argument(
         "--output",
         type=str,
         default=None,
-        help="Output path for the JSON index file (default: dist/actuarial-index.json)"
+        help=f"Output path for the JSON index file (default: {DEFAULT_INDEX_PATH})"
     )
 
     args = parser.parse_args()
 
     repo_root = get_root_path()
-    default_path = os.path.join(repo_root, "dist", "actuarial-index.json")
+    default_path = os.path.join(repo_root, DEFAULT_INDEX_PATH)
 
     if args.quantize and not args.rebuild:
         # Quantize-only mode: read existing index, quantize, write output
