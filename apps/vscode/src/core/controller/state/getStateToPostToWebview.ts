@@ -177,6 +177,7 @@ export async function getStateToPostToWebview(controller: {
 		backgroundEditEnabled: stateManager.getGlobalSettingsKey("backgroundEditEnabled"),
 		optOutOfRemoteConfig: stateManager.getGlobalSettingsKey("optOutOfRemoteConfig"),
 		showFeatureTips,
+		enableActuarialRag: stateManager.getGlobalSettingsKey("enableActuarialRag") ?? true,
 		banners,
 		welcomeBanners,
 		openAiCodexIsAuthenticated,

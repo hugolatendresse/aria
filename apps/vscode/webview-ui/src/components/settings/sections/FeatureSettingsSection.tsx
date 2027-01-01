@@ -37,6 +37,13 @@ const agentFeatures: FeatureToggle[] = [
 		stateKey: "useAutoCondense",
 		settingKey: "useAutoCondense",
 	},
+	{
+		id: "actuarial-rag",
+		label: "Actuarial RAG",
+		description: "Search actuarial textbooks and inject relevant context when actuarial keywords are detected.",
+		stateKey: "enableActuarialRag",
+		settingKey: "enableActuarialRag",
+	},
 ]
 
 const editorFeatures: FeatureToggle[] = [
@@ -160,6 +167,7 @@ const FeatureSettingsSection = ({ renderSectionHeader }: FeatureSettingsSectionP
 		remoteConfigSettings,
 		backgroundEditEnabled,
 		showFeatureTips,
+		enableActuarialRag,
 	} = useExtensionState()
 
 	const isYoloRemoteLocked = remoteConfigSettings?.yoloModeToggled !== undefined
@@ -174,6 +182,7 @@ const FeatureSettingsSection = ({ renderSectionHeader }: FeatureSettingsSectionP
 		worktreesEnabled: worktreesEnabled?.user,
 		backgroundEditEnabled,
 		yoloModeToggled: isYoloRemoteLocked ? remoteConfigSettings?.yoloModeToggled : yoloModeToggled,
+		enableActuarialRag,
 	}
 
 	// Visibility lookup for features with feature flags
